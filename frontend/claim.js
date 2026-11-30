@@ -7,6 +7,8 @@ const token = localStorage.getItem("token");
 const params = new URLSearchParams(window.location.search);
 const itemId = params.get("id");
 
+const API_URL = "https://campus-lost-and-found-portal-1-fsns.onrender.com";
+
 if (!token) {
     responseMessage.textContent = "Please login before submitting a claim.";
     claimForm.style.display = "none";
@@ -23,7 +25,7 @@ claimForm.addEventListener("submit", async function (event) {
     const message = document.getElementById("message").value;
 
     try {
-        const response = await fetch("http://localhost:5000/api/claims", {
+        const response = await fetch(`${API_URL}/api/claims`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

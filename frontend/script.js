@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api/items";
+const API_URL = "https://campus-lost-and-found-portal-1-fsns.onrender.com/api/items";
 const itemsContainer = document.getElementById("itemsContainer");
 const searchInput = document.getElementById("searchInput");
 const locationFilter = document.getElementById("locationFilter");
@@ -60,5 +60,5 @@ fetchItems();
 
 const token=localStorage.getItem("token");
 if(token){document.getElementById("loginNav").hidden=true;document.getElementById("registerNav").hidden=true;document.getElementById("logoutNav").hidden=false;document.getElementById("logoutNav").addEventListener("click",event=>{event.preventDefault();localStorage.removeItem("token");window.location.reload();});
- fetch("http://localhost:5000/api/users/profile",{headers:{Authorization:`Bearer ${token}`}}).then(r=>r.json()).then(data=>{if(data.user?.role==="admin")document.getElementById("adminNav").hidden=false;}).catch(()=>{});
+ fetch("https://campus-lost-and-found-portal-1-fsns.onrender.com/api/users/profile",{headers:{Authorization:`Bearer ${token}`}}).then(r=>r.json()).then(data=>{if(data.user?.role==="admin")document.getElementById("adminNav").hidden=false;}).catch(()=>{});
 }
