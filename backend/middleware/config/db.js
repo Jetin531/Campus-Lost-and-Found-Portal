@@ -3,9 +3,16 @@ const mongoose = require('mongoose');
 
 const connectDB = async () => {
     try {
-        await mongoose.connect('mongodb://127.0.0.1:27017/campus_lost_found');
+        const mongoURI = process.env.MONGO_URI;
 
-        console.log('MongoDB Connected Successfully');
+        if (!mongoURI) {
+            throw new Error('MONGO_URI is missing in environment variables');
+        }
+
+        await mongoose.connect(mongoURI);
+
+        console.log('MongoDB Atlas Connected Successfully');
+
     } catch (error) {
         console.log('MongoDB Connection Failed:', error.message);
         process.exit(1);
