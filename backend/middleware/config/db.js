@@ -12,7 +12,6 @@ const connectDB = async () => {
         await mongoose.connect(mongoURI);
 
         console.log('MongoDB Atlas Connected Successfully');
-
     } catch (error) {
         console.log('MongoDB Connection Failed:', error.message);
         process.exit(1);

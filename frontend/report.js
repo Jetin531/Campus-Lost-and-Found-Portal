@@ -22,7 +22,7 @@ reportForm.addEventListener("submit", async function (event) {
     };
 
     try {
-        const response = await fetch("http://localhost:5000/api/items", {
+        const response = await fetch("https://campus-lost-and-found-portal-1-fsns.onrender.com/api/items", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

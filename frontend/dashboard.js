@@ -1,4 +1,4 @@
-const API="http://localhost:5000/api"; const token=localStorage.getItem("token");
+const API="https://campus-lost-and-found-portal-1-fsns.onrender.com/api"; const token=localStorage.getItem("token");
 const itemsBox=document.getElementById("myItemsContainer"); const claimsBox=document.getElementById("myClaimsContainer");
 if(!token) window.location.href="login.html";
 document.getElementById("logoutBtn").addEventListener("click",e=>{e.preventDefault();localStorage.removeItem("token");window.location.href="index.html";});
